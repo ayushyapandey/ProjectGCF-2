@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Real-time weather and air quality dashboard. Search any city for temperature, humidity, and AQI data powered by OpenWeatherMap." />
+  <title>SkyCast — Weather & Air Quality Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="weather-clear">
+
+  <!-- ======= HEADER ======= -->
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="6" fill="currentColor" opacity="0.9"/>
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="16" y1="26" x2="16" y2="30"/>
+            <line x1="2" y1="16" x2="6" y2="16"/>
+            <line x1="26" y1="16" x2="30" y2="16"/>
+            <line x1="6.1" y1="6.1" x2="8.9" y2="8.9"/>
+            <line x1="23.1" y1="23.1" x2="25.9" y2="25.9"/>
+            <line x1="6.1" y1="25.9" x2="8.9" y2="23.1"/>
+            <line x1="23.1" y1="8.9" x2="25.9" y2="6.1"/>
+          </g>
+        </svg>
+        <h1>SkyCast</h1>
+      </div>
+      <p class="tagline">Weather & Air Quality Dashboard</p>
+    </div>
+  </header>
+
+  <!-- ======= MAIN ======= -->
+  <main id="app-main">
+
+    <!-- Search Bar -->
+    <div class="search-container" id="search-container">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Search any city…"
+          autocomplete="off"
+          aria-label="City name"
+        />
+        <button id="search-btn" aria-label="Search weather">
+          <span class="btn-text">Search</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Message (Loading / Error) -->
+    <div id="status-message" class="status-message hidden" role="alert"></div>
+
+    <!-- Weather Results -->
+    <div id="results-container" class="results-container hidden">
+
+      <!-- City Hero -->
+      <section class="city-hero" id="city-hero">
+        <div class="city-hero-inner">
+          <img id="weather-icon" class="weather-icon" src="" alt="Weather icon" />
+          <div class="city-info">
+            <h2 id="city-name" class="city-name">—</h2>
+            <p id="weather-description" class="weather-desc">—</p>
+          </div>
+          <div class="temp-display">
+            <span id="temperature" class="temp-value">--</span>
+            <span class="temp-unit">°C</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weather Detail Cards (Grid) -->
+      <section class="cards-grid" id="cards-grid">
+
+        <!-- Feels Like -->
+        <div class="card" id="card-feels-like">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+            </svg>
+          </div>
+          <p class="card-label">Feels Like</p>
+          <p class="card-value" id="feels-like">--°C</p>
+        </div>
+
+        <!-- Humidity -->
+        <div class="card" id="card-humidity">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+          </div>
+          <p class="card-label">Humidity</p>
+          <p class="card-value" id="humidity">--%</p>
+        </div>
+
+        <!-- Wind -->
+        <div class="card" id="card-wind">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+            </svg>
+          </div>
+          <p class="card-label">Wind Speed</p>
+          <p class="card-value" id="wind-speed">-- m/s</p>
+        </div>
+
+        <!-- Pressure -->
+        <div class="card" id="card-pressure">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <p class="card-label">Pressure</p>
+          <p class="card-value" id="pressure">-- hPa</p>
+        </div>
+
+        <!-- Visibility -->
+        <div class="card" id="card-visibility">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <p class="card-label">Visibility</p>
+          <p class="card-value" id="visibility">-- km</p>
+        </div>
+
+        <!-- AQI -->
+        <div class="card card-aqi" id="card-aqi">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.364 5.636a9 9 0 0 1 0 12.728M5.636 18.364a9 9 0 0 1 0-12.728"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <p class="card-label">Air Quality</p>
+          <p class="card-value" id="aqi-value">--</p>
+          <span class="aqi-badge" id="aqi-badge">—</span>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ======= FOOTER ======= -->
+  <footer id="app-footer">
+    <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
